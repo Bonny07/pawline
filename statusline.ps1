@@ -34,7 +34,6 @@ $C_R      = "$e[0m"
 $G_BAR   = [string][char]0x2502                # box-drawing vertical bar
 $G_FULL  = [string][char]0x25CF                # filled circle
 $G_EMPTY = [string][char]0x25CB                # empty circle
-$G_TIMER = [string][char]0x23F1                # stopwatch
 $G_PAW   = [char]::ConvertFromUtf32(0x1F43E)   # paw prints
 
 $SEP = " ${C_DIM}${G_BAR}${C_R} "
@@ -97,8 +96,8 @@ $pctColor = $C_GREEN
 if ($usedInt -ge 50) { $pctColor = $C_ORANGE }
 if ($usedInt -ge 70) { $pctColor = $C_YELLOW }
 if ($usedInt -ge 90) { $pctColor = $C_RED }
-$filled = [int][math]::Max(0, [math]::Min(10, [math]::Floor($usedInt / 10)))
-$empty  = 10 - $filled
+$filled = [int][math]::Max(0, [math]::Min(5, [math]::Floor($usedInt / 20)))
+$empty  = 5 - $filled
 $bar = ($G_FULL * $filled) + ("${C_DIM}${G_EMPTY}${C_R}${pctColor}" * $empty)
 $ctxStr = "${pctColor}${bar} ${usedInt}%${C_R}"
 
@@ -123,7 +122,7 @@ $out += $effortStr
 $out += "${SEP}${ctxStr}"
 $out += "${SEP}${C_DIM}in${C_R}${C_WHITE}$(Format-Token $totalIn)${C_R} ${C_DIM}out${C_R}${C_WHITE}$(Format-Token $totalOut)${C_R}"
 if ($add -gt 0 -or $rm -gt 0) { $out += "${SEP}${C_GREEN}+${add}${C_R} ${C_RED}-${rm}${C_R}" }
-$out += "${SEP}${C_DIM}${G_TIMER}${C_R} ${C_WHITE}${durStr}${C_R}"
+$out += "${SEP}${C_WHITE}${durStr}${C_R}"
 $out += "${SEP}${C_WHITE}${costStr}${C_R}"
 $out += $rlStr
 $out += " ${G_PAW}"

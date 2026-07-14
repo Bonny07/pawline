@@ -95,10 +95,10 @@ pct_color="$C_GREEN"
 [ "$used_int" -ge 70 ] && pct_color="$C_YELLOW"
 [ "$used_int" -ge 90 ] && pct_color="$C_RED"
 
-bar_filled=$(( used_int / 10 ))
-[ "$bar_filled" -gt 10 ] && bar_filled=10
+bar_filled=$(( used_int / 20 ))
+[ "$bar_filled" -gt 5 ] && bar_filled=5
 [ "$bar_filled" -lt 0 ] && bar_filled=0
-bar_empty=$(( 10 - bar_filled ))
+bar_empty=$(( 5 - bar_filled ))
 bar=""
 for i in $(seq 1 $bar_filled); do bar="${bar}●"; done
 for i in $(seq 1 $bar_empty); do bar="${bar}${C_DIM}○${C_R}${pct_color}"; done
@@ -140,7 +140,7 @@ if [ "$lines_add" -gt 0 ] || [ "$lines_rm" -gt 0 ]; then
 fi
 
 # Duration
-out="${out}${SEP}${C_DIM}⏱${C_R} ${C_WHITE}${dur_str}${C_R}"
+out="${out}${SEP}${C_WHITE}${dur_str}${C_R}"
 
 # Cost
 out="${out}${SEP}${C_WHITE}${cost_str}${C_R}"

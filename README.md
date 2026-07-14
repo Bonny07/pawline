@@ -3,7 +3,7 @@
 A custom status line for [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI that displays real-time session info with color-coded indicators.
 
 ```
-MYPROJECT │ Fable 5 │ MAX │ ●●○○○○○○○○ 17% │ in24K out3K │ +42 -8 │ ⏱ 3m │ $0.52 │ 5h 23% │ 7d 41% 🐾
+MYPROJECT │ Fable 5 │ MAX │ ●●○○○ 47% │ in24K out3K │ +42 -8 │ 3m │ $0.52 │ 5h 23% │ 7d 41% 🐾
 ```
 
 ## What it shows
@@ -13,7 +13,7 @@ MYPROJECT │ Fable 5 │ MAX │ ●●○○○○○○○○ 17% │ in24K o
 | **Project** | Current folder name (cyan) |
 | **Model** | Current model name (blue) |
 | **Effort** | Live reasoning effort from the session — MAX (red) / XHIGH (orange-red) / HIGH (orange) / MED (yellow) / LOW (green). Hidden when the model has no effort parameter |
-| **Context** | Context window usage with progress bar, color shifts at 50% / 70% / 90% |
+| **Context** | Context window usage with a 5-dot progress bar (20% per dot), color shifts at 50% / 70% / 90% |
 | **Tokens** | Input and output token counts (auto-scales to K/M) |
 | **Lines** | Lines added/removed (only shown when > 0) |
 | **Duration** | Session time elapsed |
@@ -85,8 +85,8 @@ Claude Code pipes a JSON payload to the script on stdin — model, workspace, co
 ## Screenshot
 
 ```
-MYPROJECT │ Opus 4.6 │ MED │ ●●●●●○○○○○ 47% │ in156K out12K │ +120 -34 │ ⏱ 12m │ $2.18 🐾
-                                  ↑ context bar turns orange at 50%
+MYPROJECT │ Opus 4.6 │ MED │ ●●○○○ 47% │ in156K out12K │ +120 -34 │ 12m │ $2.18 🐾
+                              ↑ context bar turns orange at 50%
 ```
 
 ## License
