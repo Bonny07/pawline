@@ -1,23 +1,24 @@
 # pawline 🐾
 
-A custom status line for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI that displays real-time session info with color-coded indicators.
+A custom status line for [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI that displays real-time session info with color-coded indicators.
 
 ```
-Opus 4.6 │ MED │ ●●○○○○○○○○ 17% │ in24K out3K │ +42 -8 │ ⏱ 3m │ $0.52 🐾
+MYPROJECT │ Fable 5 │ MAX │ ●●○○○○○○○○ 17% │ in24K out3K │ +42 -8 │ ⏱ 3m │ $0.52 │ 5h 23% │ 7d 41% 🐾
 ```
 
 ## What it shows
 
 | Section | Description |
 |---------|-------------|
+| **Project** | Current folder name (cyan) |
 | **Model** | Current model name (blue) |
-| **Effort** | Thinking effort level — MAX (red) / HIGH (orange) / MED (yellow) / LOW (green) |
+| **Effort** | Live reasoning effort from the session — MAX (red) / XHIGH (orange-red) / HIGH (orange) / MED (yellow) / LOW (green). Hidden when the model has no effort parameter |
 | **Context** | Context window usage with progress bar, color shifts at 50% / 70% / 90% |
 | **Tokens** | Input and output token counts (auto-scales to K/M) |
 | **Lines** | Lines added/removed (only shown when > 0) |
 | **Duration** | Session time elapsed |
 | **Cost** | Running USD cost |
-| **Rate limit** | 5-hour rate limit usage (only shown when available) |
+| **Rate limits** | 5-hour and 7-day rate limit usage (Pro/Max subscriptions; only shown when available) |
 
 ## Setup
 
@@ -49,18 +50,18 @@ chmod +x ~/.claude/statusline.sh
 Copy-Item statusline.ps1 "$env:USERPROFILE\.claude\statusline.ps1"
 ```
 
-2. Add to `%USERPROFILE%\.claude\settings.json`:
+2. Add to `%USERPROFILE%\.claude\settings.json` (use your real profile path):
 
 ```json
 {
   "statusLine": {
     "type": "command",
-    "command": "powershell -NoProfile -File \"%USERPROFILE%\\.claude\\statusline.ps1\""
+    "command": "powershell -ExecutionPolicy Bypass -NoProfile -File \"C:\\Users\\<you>\\.claude\\statusline.ps1\""
   }
 }
 ```
 
-> **Note:** The PowerShell version requires Windows Terminal or another terminal with ANSI color support. The legacy `cmd.exe` console does not support RGB colors.
+> **Note:** Works on the built-in Windows PowerShell 5.1 — no PowerShell 7 required. The script source is pure ASCII (glyphs are built from code points), so file encoding never breaks it. RGB colors require Windows Terminal or another ANSI-capable terminal; the legacy `cmd.exe` console does not support them.
 
 ### Dependencies
 
@@ -69,26 +70,17 @@ Copy-Item statusline.ps1 "$env:USERPROFILE\.claude\statusline.ps1"
 
 ## Customization
 
-### Project name detection
+### Project name
 
-The status line auto-detects project names when you're inside certain directories. Edit the `projectDirs` list in the script to match your workspace layout:
-
-**Bash:**
-```bash
-for dir in "$HOME/Desktop" "$HOME/Projects" "$HOME/Documents" "$HOME/Developer"; do
-```
-
-**PowerShell:**
-```powershell
-$projectDirs = @(
-    "$env:USERPROFILE\Desktop",
-    "$env:USERPROFILE\Projects"
-)
-```
+The status line shows the current folder name, taken from the `workspace.current_dir` field Claude Code sends on stdin. Edit the "Project name" section in the script if you prefer something else (e.g. the git repo name from `workspace.repo.name`).
 
 ### Colors
 
 All colors use RGB true color (`\033[38;2;R;G;Bm`). Edit the color variables at the top of the script to match your terminal theme.
+
+### Available data
+
+Claude Code pipes a JSON payload to the script on stdin — model, workspace, context window, cost, effort, rate limits, git worktree, PR info and more. See the [status line docs](https://docs.claude.com/en/docs/claude-code/statusline) for the full schema if you want to surface additional fields.
 
 ## Screenshot
 
