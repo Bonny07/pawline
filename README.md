@@ -22,6 +22,22 @@ MYPROJECT │ Fable 5 │ MAX │ ●●○○○ 47% │ in24K out3K │ +42 -8
 
 ## Setup
 
+### Quick install / update (one-liner)
+
+**Windows (PowerShell):**
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/Bonny07/pawline/master/install.ps1 | iex
+```
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Bonny07/pawline/master/install.sh | bash
+```
+
+Installs the status line script into `~/.claude/` and adds the `statusLine` entry to `settings.json` if it isn't configured yet (an existing entry is never touched). **Re-run the same command any time to update to the latest version.** From a cloned repo you can run `.\install.ps1` / `./install.sh` instead — they use the local files.
+
 ### macOS / Linux
 
 1. Copy `statusline.sh` to `~/.claude/`:
